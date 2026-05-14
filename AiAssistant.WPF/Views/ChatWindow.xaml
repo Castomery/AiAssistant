@@ -13,29 +13,40 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Список повідомлень -->
         <ScrollViewer Grid.Row="0" x:Name="ScrollViewer"
                       VerticalScrollBarVisibility="Auto"
                       Padding="12">
             <ItemsControl x:Name="MessagesList">
+                <ItemsControl.ItemContainerStyle>
+                    <Style TargetType="ContentPresenter">
+                        <Setter Property="HorizontalAlignment" Value="Left"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Role}" Value="user">
+                                <Setter Property="HorizontalAlignment" Value="Right"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ItemsControl.ItemContainerStyle>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Border Margin="0,4"
                     Padding="10,8"
                     CornerRadius="8"
-                    Background="#313244"
-                    HorizontalAlignment="Left"
                     MaxWidth="300">
-                            <StackPanel>
-                                <TextBlock Text="{Binding Role}"
-                               Foreground="#6c7086"
-                               FontSize="11"
-                               Margin="0,0,0,2"/>
-                                <TextBlock Text="{Binding Content}"
-                               Foreground="#cdd6f4"
-                               TextWrapping="Wrap"
-                               FontSize="13"/>
-                            </StackPanel>
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Background" Value="#313244"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Role}" Value="user">
+                                            <Setter Property="Background" Value="#7c3aed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <TextBlock Text="{Binding Content}"
+                           Foreground="#cdd6f4"
+                           TextWrapping="Wrap"
+                           FontSize="13"/>
                         </Border>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>

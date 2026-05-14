@@ -1,6 +1,7 @@
 ﻿using System.Runtime.InteropServices;
 using System.Windows;
 using AiAssistant.Core.Services;
+using AiAssistant.WPF.Services;
 using AiAssistant.WPF.Tray;
 using AiAssistant.WPF.Views;
 using Microsoft.Extensions.Configuration;
@@ -28,8 +29,10 @@ public partial class App : System.Windows.Application
             .ConfigureServices((context, services) =>
             {
                 services.AddHttpClient<IAiService, GroqService>();
+                services.AddSingleton<IHotkeyService, HotkeyService>();
+                services.AddSingleton<IClipboardService,ClipboardService>();
                 services.AddSingleton<TrayManager>();
-                services.AddTransient<ChatWindow>();
+                services.AddSingleton<ChatWindow>();
             })
             .Build();
 
@@ -37,9 +40,12 @@ public partial class App : System.Windows.Application
 
         var tray = _host.Services.GetRequiredService<TrayManager>();
 
+        var chatWindow = _host.Services.GetRequiredService<ChatWindow>();
+        chatWindow.Show();
+        chatWindow.Hide();
+
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
-        //System.Windows.Forms.Application.Run();
     }
 
     protected override async void OnExit(ExitEventArgs e)
